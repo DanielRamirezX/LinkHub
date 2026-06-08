@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkHub — Tu hub de recursos</title>
+  <meta name="description" content="Directorio de herramientas, sitios educativos, recursos y documentación, organizados en tarjetas por categoría y modelo de precio." />
+
+  <!-- Open Graph para previsualización al compartir LinkHub -->
+  <meta property="og:title" content="LinkHub — Tu hub de recursos" />
+  <meta property="og:description" content="Herramientas, educación, diseño y recursos curados en un dashboard." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fuentes: Archivo Black (titulares), Inter (cuerpo), Space Mono (metadato) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Enlace para saltar al contenido (accesibilidad) -->
+  <a class="skip-link" href="#grid">Saltar al contenido</a>
+
+  <!-- ===== Barra superior (solo móvil/tablet) ===== -->
+  <header class="topbar">
+    <button class="hamburger" id="btn-open" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+      <span class="hamburger__bars" aria-hidden="true"></span>
+    </button>
+    <span class="topbar__logo">LinkHub</span>
+  </header>
+
+  <!-- Capa oscura tras el drawer en móvil -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="layout">
+    <!-- ===== Barra lateral / Drawer ===== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación y filtros">
+      <button class="sidebar__close" id="btn-close" type="button" aria-label="Cerrar menú">×</button>
+
+      <div class="sidebar__logo">
+        <span class="logo-box">LinkHub</span>
+        <p class="logo-tagline">tu hub de recursos</p>
+      </div>
+
+      <div class="sidebar__search">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <line x1="13.5" y1="13.5" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="search" placeholder="Buscar recursos…" aria-label="Buscar recursos por nombre, dominio o etiqueta" autocomplete="off" />
+      </div>
+
+      <nav class="sidebar__section" aria-label="Categorías">
+        <h2 class="section-title">Categorías</h2>
+        <ul class="cat-list" id="cat-list"><!-- generado por JS --></ul>
+      </nav>
+
+      <div class="sidebar__section" role="group" aria-label="Filtrar por precio">
+        <h2 class="section-title">Precio</h2>
+        <div class="price-filters" id="price-filters">
+          <button class="price-toggle price-toggle--gratis"   type="button" data-precio="gratis"   aria-pressed="false">Gratis</button>
+          <button class="price-toggle price-toggle--freemium" type="button" data-precio="freemium" aria-pressed="false">Freemium</button>
+          <button class="price-toggle price-toggle--pago"     type="button" data-precio="pago"     aria-pressed="false">Pago</button>
+        </div>
+      </div>
+
+      <div class="sidebar__foot">
+        <p class="result-count" id="result-count" aria-hidden="true">0 recursos</p>
+        <button class="clear-btn" id="btn-clear" type="button">Limpiar filtros</button>
+        <a class="github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </div>
+    </aside>
+
+    <!-- ===== Contenido principal ===== -->
+    <main class="main">
+      <div class="main-head">
+        <h1 class="main-title" id="main-title">Todos los recursos</h1>
+        <p class="main-sub" id="main-sub" aria-live="polite">Cargando…</p>
+      </div>
+
+      <section class="grid" id="grid" aria-label="Recursos" aria-live="polite"><!-- tarjetas por JS --></section>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty__title">Sin resultados</p>
+        <p class="empty__text">Prueba con otra búsqueda o limpia los filtros.</p>
+        <button class="clear-btn" type="button" data-clear>Limpiar filtros</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/recursos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
